@@ -4,6 +4,13 @@ All notable changes to Mob Buckets are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.3] - 2026-10-19
+### Added
+- **Bucket pictures.** With a resource pack that has a picture for each mob, every mob bucket shows the mob peeking out of it. Set where the pictures are with the new `look.pictures` setting in config.yml. It is off by default, and needs Minecraft 1.21.4 or newer.
+
+### Fixed
+- **A bucket with a mooshroom in it now says whether it is red or brown.**
+
 ## [0.2.2] - 2026-10-18
 ### Fixed
 - **Mob buckets did nothing on Minecraft 26.3.** Right-clicking a mob with a mob bucket caught nothing and showed no message, and the debug setting stayed silent too. Catching and the debug trace work again.

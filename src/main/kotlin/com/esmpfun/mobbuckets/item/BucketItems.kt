@@ -8,11 +8,14 @@ import org.bukkit.Material
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.Ageable
 import org.bukkit.entity.Entity
+import org.bukkit.entity.MushroomCow
 import org.bukkit.entity.Tameable
 import org.bukkit.entity.Villager
 import org.bukkit.inventory.ItemStack
+import org.bukkit.inventory.meta.ItemMeta
 import org.bukkit.persistence.PersistentDataType
 import java.io.File
+import java.lang.reflect.Method
 
 /**
  * What a mob bucket item holds. Empty buckets store their [MobEntry.id]; filled ones store the
@@ -64,6 +67,7 @@ class BucketItems(private val plugin: MobBucketsPlugin) {
             )
             meta.lore(lore)
             if (strengthened) meta.setEnchantmentGlintOverride(true)
+            setModel(meta, entry.id)
             meta.persistentDataContainer.set(mobKey, PersistentDataType.STRING, entry.id)
             if (strengthened) meta.persistentDataContainer.set(strengthenedKey, PersistentDataType.BYTE, 1)
         }
@@ -78,6 +82,10 @@ class BucketItems(private val plugin: MobBucketsPlugin) {
             meta.itemName(messages.itemText("item.filled-name", "mob" to mob))
             val lore = mutableListOf<Component>()
             entity.customName()?.let { lore += messages.itemText("item.filled-lore-name", "name" to it) }
+            if (entity is MushroomCow) {
+                val kind = if (entity.variant == MushroomCow.Variant.BROWN) "item.kind-brown" else "item.kind-red"
+                lore += messages.itemText("item.filled-lore-kind", "kind" to messages.itemText(kind))
+            }
             if (entity is Ageable && !entity.isAdult) lore += messages.itemText("item.filled-lore-baby")
             if (entity is Tameable && entity.isTamed) {
                 entity.owner?.name?.let { lore += messages.itemText("item.filled-lore-owner", "owner" to it) }
@@ -94,10 +102,22 @@ class BucketItems(private val plugin: MobBucketsPlugin) {
             meta.setMaxStackSize(1)
             meta.setEnchantmentGlintOverride(true)
             val mobId = entity.type.key.key
+            setModel(meta, mobId)
             meta.persistentDataContainer.set(mobKey, PersistentDataType.STRING, mobId)
             meta.persistentDataContainer.set(entityKey, PersistentDataType.BYTE_ARRAY, data)
             meta.persistentDataContainer.set(sealKey, PersistentDataType.BYTE_ARRAY, seal.sign(mobId, data))
         }
         return item
     }
+
+    private fun setModel(meta: ItemMeta, mobId: String) {
+        val prefix = plugin.settings.modelPrefix
+        if (prefix.isEmpty()) return
+        val key = NamespacedKey.fromString(prefix + mobId) ?: return
+        setItemModel?.invoke(meta, key)
+    }
+
+    // ItemMeta.setItemModel only exists from 1.21.4, and the default build targets 1.21.1.
+    private val setItemModel: Method? =
+        runCatching { ItemMeta::class.java.getMethod("setItemModel", NamespacedKey::class.java) }.getOrNull()
 }

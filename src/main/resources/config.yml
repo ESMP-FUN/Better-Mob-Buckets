@@ -100,6 +100,18 @@ crafting:
       iron_chain: 2
 
 # -----------------------------------------------------------------------------
+#  Bucket pictures (needs a resource pack)
+#  With a resource pack that has a picture for each mob, every mob bucket
+#  shows the mob peeking out of it. Players without the pack, and buckets
+#  made before this was turned on, look like a normal bucket.
+# -----------------------------------------------------------------------------
+look:
+  # Where the pictures are in your resource pack. The mob's name is added to
+  # the end, so "mypack:mob_bucket/" gives a cow bucket the picture
+  # "mypack:mob_bucket/cow". Leave it as "" to keep normal buckets.
+  pictures: ""
+
+# -----------------------------------------------------------------------------
 #  Troubleshooting
 # -----------------------------------------------------------------------------
 # true: every time someone right-clicks a mob with a mob bucket, the console

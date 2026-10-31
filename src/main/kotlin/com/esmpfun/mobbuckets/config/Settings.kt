@@ -1,6 +1,7 @@
 package com.esmpfun.mobbuckets.config
 
 import org.bukkit.Material
+import org.bukkit.NamespacedKey
 import org.bukkit.configuration.ConfigurationSection
 import org.bukkit.configuration.file.FileConfiguration
 import java.util.logging.Logger
@@ -21,6 +22,8 @@ class Settings(
     val normalRecipe: RecipeBase?,
     val dangerousRecipe: RecipeBase?,
     val debug: Boolean,
+    /** Item model id prefix; the mob id is appended. Empty keeps the plain bucket look. */
+    val modelPrefix: String,
 ) {
     companion object {
         private const val GRID_SIZE = 9
@@ -47,7 +50,18 @@ class Settings(
                 normalRecipe = recipe(config.getConfigurationSection("crafting.normal-mobs"), "crafting.normal-mobs", log),
                 dangerousRecipe = recipe(config.getConfigurationSection("crafting.dangerous-mobs"), "crafting.dangerous-mobs", log),
                 debug = config.getBoolean("debug", false),
+                modelPrefix = modelPrefix(config.getString("look.pictures", "") ?: "", log),
             )
+        }
+
+        private fun modelPrefix(value: String, log: Logger): String {
+            val prefix = value.trim()
+            if (prefix.isEmpty()) return ""
+            if (NamespacedKey.fromString("${prefix}cow") == null) {
+                log.warning("look.pictures \"$prefix\" isn't a resource pack location like \"mypack:mob_bucket/\". Buckets keep their plain look until it is fixed.")
+                return ""
+            }
+            return prefix
         }
 
         private fun recipe(section: ConfigurationSection?, path: String, log: Logger): RecipeBase? {

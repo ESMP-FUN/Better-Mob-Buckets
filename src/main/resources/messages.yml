@@ -76,6 +76,9 @@ item:
   filled-lore:
     - "<gray>Right-click a block to let it out."
   filled-lore-name: "<gray>Name: <white>{name}"
+  filled-lore-kind: "<gray>Kind: <white>{kind}"
+  kind-red: "Red"
+  kind-brown: "Brown"
   filled-lore-baby: "<gray>Baby"
   filled-lore-owner: "<gray>Owner: <white>{owner}"
   filled-lore-job: "<gray>Job: <white>{job}</white>, level {level}"
