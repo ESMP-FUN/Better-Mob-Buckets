@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.esmpfun"
-version = "0.2.3"
+version = "0.2.4"
 
 // ============================================================================
 // Three builds from one source tree, one per supported Minecraft line:

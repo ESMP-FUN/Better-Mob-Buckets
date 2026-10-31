@@ -13,17 +13,38 @@ import org.bukkit.inventory.ShapelessRecipe
 import org.bukkit.inventory.recipe.CraftingBookCategory
 
 // Paper 26.2 deprecated these calls in favour of BrewingRecipe and batch adds, which 1.21 doesn't have.
-/** Adds a crafting recipe and a brewing mix for every mob bucket, and removes them again on reload. */
+/**
+ * Adds a crafting recipe and a brewing mix for every mob bucket, and removes them again on reload.
+ * Each recipe added makes the server reload every online player's advancements, so a reload that
+ * leaves the ingredients alone keeps the recipes; the crafted bucket gets its current text from
+ * [onPrepare] instead.
+ */
 @Suppress("DEPRECATION")
-class RecipeRegistrar(private val plugin: MobBucketsPlugin) {
+class RecipeRegistrar(private val plugin: MobBucketsPlugin) : org.bukkit.event.Listener {
 
     private val craftKeys = mutableListOf<NamespacedKey>()
     private val brewKeys = mutableListOf<NamespacedKey>()
+    /** The ingredients the current recipes were made from. */
+    private var registered: String? = null
+
+    private fun ingredients(): String {
+        val s = plugin.settings
+        fun base(b: com.esmpfun.mobbuckets.config.RecipeBase?) =
+            b?.let { r -> r.extras.joinToString { (c, n) -> "${c.choice}x$n" } + "+${r.mobItemAmount}" }
+        return "${base(s.normalRecipe)}|${base(s.dangerousRecipe)}|" +
+            plugin.catalog.entries.values.sortedBy { it.id }.joinToString { "${it.id}:${it.tier}:${it.mobItem.choice}" }
+    }
 
     fun registerAll() {
+        val wanted = ingredients()
+        if (wanted == registered && craftKeys.isNotEmpty()) {
+            registerBrewing()
+            Bukkit.getOnlinePlayers().forEach { showTo(it) }
+            return
+        }
         unregisterAll()
+        registered = wanted
         val settings = plugin.settings
-        val brewer = Bukkit.getPotionBrewer()
 
         for (entry in plugin.catalog.entries.values) {
             val base = when (entry.tier) {
@@ -45,7 +66,22 @@ class RecipeRegistrar(private val plugin: MobBucketsPlugin) {
                 plugin.logger.warning("Couldn't add the recipe for the ${entry.id} bucket; another recipe already uses that name.")
             }
 
-            val strengthenItem = settings.strengthenItem ?: continue
+        }
+        registerBrewing()
+
+        Bukkit.updateRecipes()
+        Bukkit.getOnlinePlayers().forEach { showTo(it) }
+    }
+
+    /** Brewing mixes carry the strengthened bucket's text, so they are always made fresh; that is cheap. */
+    private fun registerBrewing() {
+        val brewer = Bukkit.getPotionBrewer()
+        brewKeys.forEach { brewer.removePotionMix(it) }
+        brewKeys.clear()
+        val strengthenItem = plugin.settings.strengthenItem ?: return
+        for (entry in plugin.catalog.entries.values) {
+            if (entry.tier == Tier.NORMAL && plugin.settings.normalRecipe == null) continue
+            if (entry.tier == Tier.DANGEROUS && plugin.settings.dangerousRecipe == null) continue
             val brewKey = NamespacedKey(plugin, "strengthen_${entry.id}")
             brewer.addPotionMix(
                 PotionMix(
@@ -57,9 +93,15 @@ class RecipeRegistrar(private val plugin: MobBucketsPlugin) {
             )
             brewKeys += brewKey
         }
+    }
 
-        Bukkit.updateRecipes()
-        Bukkit.getOnlinePlayers().forEach { showTo(it) }
+    /** A crafted bucket shows today's chances and text, even when its recipe was made before a reload. */
+    @org.bukkit.event.EventHandler
+    fun onPrepare(event: org.bukkit.event.inventory.PrepareItemCraftEvent) {
+        val key = (event.recipe as? org.bukkit.Keyed)?.key ?: return
+        if (key.namespace != NamespacedKey(plugin, "x").namespace || !key.key.startsWith("bucket_")) return
+        val entry = plugin.catalog.entries[key.key.removePrefix("bucket_")] ?: return
+        if (event.inventory.result != null) event.inventory.result = plugin.items.empty(entry, strengthened = false)
     }
 
     fun unregisterAll() {
@@ -68,6 +110,7 @@ class RecipeRegistrar(private val plugin: MobBucketsPlugin) {
         brewKeys.forEach { Bukkit.getPotionBrewer().removePotionMix(it) }
         craftKeys.clear()
         brewKeys.clear()
+        registered = null
         Bukkit.updateRecipes()
     }
 

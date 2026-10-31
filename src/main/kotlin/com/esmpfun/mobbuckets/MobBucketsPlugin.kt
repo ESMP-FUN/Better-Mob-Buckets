@@ -49,7 +49,7 @@ class MobBucketsPlugin : JavaPlugin() {
         reloadEverything()
 
         stats = CatchStats(this)
-        listOf(CatchListener(this), ReleaseListener(this), GuardListener(this), BrewingListener(this), LooseCraftListener(this), DebugListener(this), stats)
+        listOf(CatchListener(this), ReleaseListener(this), GuardListener(this), BrewingListener(this), LooseCraftListener(this), DebugListener(this), stats, recipes)
             .forEach { server.pluginManager.registerEvents(it, this) }
         if (server.pluginManager.isPluginEnabled("PlaceholderAPI")) MobBucketsPlaceholders(this).register()
         getCommand("mobbuckets")?.let {

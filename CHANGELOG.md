@@ -4,6 +4,10 @@ All notable changes to Mob Buckets are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.4] - 2026-10-31
+### Fixed
+- **`/mobbuckets reload` no longer freezes the server.** Adding the crafting recipes again made the server reload every online player's advancements once per recipe, about 15 seconds with players on. A reload that leaves the recipes' ingredients alone now keeps them, and a crafted bucket always shows the current chances and text.
+
 ## [0.2.3] - 2026-10-19
 ### Added
 - **Bucket pictures.** With a resource pack that has a picture for each mob, every mob bucket shows the mob peeking out of it. Set where the pictures are with the new `look.pictures` setting in config.yml. It is off by default, and needs Minecraft 1.21.4 or newer.
