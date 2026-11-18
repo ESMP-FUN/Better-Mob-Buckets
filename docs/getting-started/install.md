@@ -1,16 +1,11 @@
 # Install Better Mob Buckets
 
-## Step 1 - Pick the right file
+## Step 1 - Download the file
 
-Download it from the
-[GitHub page](https://github.com/ESMP-FUN/Better-Mob-Buckets). There are three
-files. Use the one that matches your server:
-
-| Your server | The file |
-| --- | --- |
-| 1.21.1 to 1.21.x | `MobBuckets-<version>.jar` |
-| 26.1 and 26.2 | `MobBuckets-<version>-mc26.jar` |
-| 26.3 and newer | `MobBuckets-<version>-mc263.jar` |
+Download `MobBuckets-<version>.jar` from the
+[GitHub page](https://github.com/ESMP-FUN/Better-Mob-Buckets). There is one
+file, and it works on every server from Minecraft 1.21.1 up, including 26.x.
+It finds out which version it is on by itself.
 
 ## Step 2 - Put it on the server
 

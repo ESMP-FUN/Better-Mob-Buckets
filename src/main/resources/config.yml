@@ -112,6 +112,17 @@ look:
   pictures: ""
 
 # -----------------------------------------------------------------------------
+#  Setup tour
+#  /mobbuckets setup walks you through the main settings above, one at a time,
+#  with buttons. Anyone with the mobbuckets.setup permission can run it.
+# -----------------------------------------------------------------------------
+setup:
+  # true: admins get a short hint about the tour when they join, at most once a
+  # week and three times in all, and never again once they have opened it.
+  # false: no hints.
+  reminder: true
+
+# -----------------------------------------------------------------------------
 #  Troubleshooting
 # -----------------------------------------------------------------------------
 # true: every time someone right-clicks a mob with a mob bucket, the console

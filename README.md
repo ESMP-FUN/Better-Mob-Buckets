@@ -42,16 +42,13 @@ Chest contents drop on the ground when they get caught, so a bucket never carrie
 
 ## Installing
 
-1. Pick the jar for your server version: <br>
-`MobBuckets-<version>.jar` for 1.21.x, <br>
-`-mc26.jar` for 26.0 to 26.2, <br>
-`-mc263.jar` for 26.3 and newer.
+1. Download `MobBuckets-<version>.jar`. The same file works on 1.21.1 and every newer version.
 2. Put it in your `plugins` folder and restart.
 3. Change anything you like, in <br>
 `plugins/MobBuckets/config.yml` (chances, recipes), <br>
 `mobs.yml` (which mobs, which items), and <br>
 `messages.yml` (every text players see), <br>
-then run `/mobbuckets reload`.
+then run `/mobbuckets reload`. Or run `/mobbuckets setup` in game for a short tour of the main settings, with buttons.
 
 Needs Paper (or a fork of it). Doesn't work on Spigot.
 
@@ -103,12 +100,11 @@ A cancelled event sends the player no message, so send your own. Add `softdepend
 ## Building
 
 ```bash
-./gradlew build                    # 1.21.x
-./gradlew build -PmcVariant=26     # 26.0 to 26.2
-./gradlew build -PmcVariant=263    # 26.3 and newer
+./gradlew build                    # one jar for 1.21.1 and newer
+./gradlew runServer -PrunMc=1.21.1 # boot it on another version (default 26.3)
 ```
 
-The jar lands in `build/libs/`.
+The jar lands in `build/libs/`. `common` holds the shared code, `adapter-v1_21`, `adapter-v26_3` and `adapter-v26_4` the parts that differ per Minecraft version, and `dialog` the setup screens; the plugin picks the right adapter when it starts.
 
 ## License
 

@@ -1,7 +1,7 @@
 name: MobBuckets
 version: ${version}
 main: com.esmpfun.mobbuckets.MobBucketsPlugin
-api-version: '${apiVersion}'
+api-version: '1.21'
 prefix: MobBuckets
 authors: [ darkstarworks ]
 description: Craft a bucket for a mob, scoop it up, and let it out somewhere else.
@@ -14,17 +14,18 @@ softdepend: [ GriefPrevention, APM, PlaceholderAPI ]
 
 commands:
   mobbuckets:
-    description: See a mob bucket recipe, give buckets, or reload the settings
-    usage: /<command> [recipe|give|reload]
+    description: See a mob bucket recipe, give buckets, reload the settings, or take the setup tour
+    usage: /<command> [recipe|give|reload|setup]
     aliases: [mobbucket]
 
 permissions:
   mobbuckets.admin:
-    description: Everything admins need - give and reload
+    description: Everything admins need - give, reload and the setup tour
     default: op
     children:
       mobbuckets.give: true
       mobbuckets.reload: true
+      mobbuckets.setup: true
 
   mobbuckets.use:
     description: Catch mobs with a mob bucket and let them out again
@@ -40,6 +41,10 @@ permissions:
 
   mobbuckets.reload:
     description: Reload the settings, mob list and messages
+    default: op
+
+  mobbuckets.setup:
+    description: Take the setup tour with /mobbuckets setup, and get a hint about it on joining
     default: op
 
   mobbuckets.bypass-claims:

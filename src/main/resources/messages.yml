@@ -50,7 +50,7 @@ release:
 command:
   no-permission: "<red>You don't have permission to use this command."
   player-only: "<red>Only players can use this command."
-  usage: "<gold>/mobbuckets <white>recipe <mob> <dark_gray>| <white>give <player> <mob> [amount] [strengthened] <dark_gray>| <white>reload"
+  usage: "<gold>/mobbuckets <white>recipe <mob> <dark_gray>| <white>give <player> <mob> [amount] [strengthened] <dark_gray>| <white>reload <dark_gray>| <white>setup"
   unknown-mob: "<red>There's no mob bucket for \"{mob}\". Press TAB after the command to see the list."
   unknown-player: "<red>No player called {player} is online."
   recipe: "<gold>{mob} Bucket:</gold> <white>{ingredients}"
@@ -85,3 +85,79 @@ item:
   # How a recipe item that can be any of a group (like any colour of carpet)
   # is named, for example "White Carpet (any kind)".
   any-kind: "{item} (any kind)"
+
+# The setup tour, /mobbuckets setup. Each step has a title (one line) and a
+# description (as many lines as you like). The buttons in chat start with
+# "/mobbuckets setup", so leave those commands as they are.
+setup:
+  intro: |
+    <gold><bold>Welcome to the Mob Buckets setup!</bold>
+    <gray>We'll go through the main settings one at a time. For each one, read what it does, then choose <green>Turn on</green>, <gray>Skip</gray> or <red>Turn off</red>. Nothing is forced, and you can pause or stop at any point.
+  complete: |
+    <green><bold>All done!</bold>
+    <gray>You've been through the main settings. Run <yellow>/mobbuckets setup</yellow> again any time, or fine-tune everything in <color:#e8d3a0>config.yml</color>.
+    <gray>Every choice you made is already working; there's no need to restart or reload.
+  reminder: "<yellow>New to Mob Buckets? Take a quick tour of the main settings. Nothing is forced. <click:run_command:'/mobbuckets setup'><hover:show_text:'<gray>Opens the setup tour'><green><bold>[Start /mobbuckets setup]</bold></green></hover></click>"
+  reminder-resume: "<yellow>You started the setup tour but didn't finish. <click:run_command:'/mobbuckets setup continue'><hover:show_text:'<gray>Pick up where you left off'><green><bold>[Carry on]</bold></green></hover></click>"
+  usage: "<red>Use <yellow>/mobbuckets setup</yellow> to start the tour, or <yellow>/mobbuckets setup continue</yellow> to carry on where you paused."
+  missing-option: "<red>That button is missing its choice. Click it in the tour again."
+  invalid-step: "<red>That setup step doesn't exist. Start again with <yellow>/mobbuckets setup</yellow>."
+  requires-plugin: "<gray>That option needs the <yellow>{plugin}</yellow> plugin, which isn't installed."
+  paused: "<yellow>Setup paused. <click:run_command:'/mobbuckets setup continue'><hover:show_text:'<gray>Pick up where you left off'><gold>[Carry on]</gold></hover></click>"
+  stopped: "<gray>Setup stopped. Start it again any time with <click:run_command:'/mobbuckets setup'><hover:show_text:'<gray>Start the tour again'><yellow>/mobbuckets setup</yellow></hover></click>."
+  steps:
+    chance:
+      title: "How often should a fresh bucket catch the mob?"
+      desc: |
+        A player right-clicks a mob with its mob bucket. If the catch fails, the bucket breaks and the mob stays where it is.
+        Pick the chance that a catch works.
+      options:
+        "25": "1 in 4 (25%)"
+        "50": "1 in 2 (50%)"
+        "75": "3 in 4 (75%)"
+        "100": "Always (100%)"
+    strengthened-chance:
+      title: "How often should a strengthened bucket catch the mob?"
+      desc: |
+        A bucket that went through a brewing stand catches mobs more often. Pick its chance.
+        This only matters while strengthening is turned on (the next question).
+      options:
+        "50": "1 in 2 (50%)"
+        "75": "3 in 4 (75%)"
+        "90": "9 in 10 (90%)"
+        "100": "Always (100%)"
+    strengthening:
+      title: "Let players strengthen buckets in a brewing stand?"
+      desc: |
+        Players put a fresh mob bucket where the potion bottles go and redstone on top. When it's done, the bucket uses the strengthened chance.
+        <green>On</green> = buckets can be strengthened. <red>Off</red> = every bucket uses the normal chance.
+    own-pets:
+      title: "Only owners can catch their own pets?"
+      desc: |
+        Tamed dogs, cats, horses, parrots and other pets belong to a player.
+        <green>On</green> = only the owner can catch a pet. <red>Off</red> = anyone can, so pets can be taken.
+    other-plugins:
+      title: "Keep other plugins' mobs safe?"
+      desc: |
+        Some plugins make their own mobs, like custom bosses or shop keepers. Moving them can break those plugins.
+        <green>On</green> = those mobs can't be caught. <red>Off</red> = they can. Leave this on unless you know they are safe to move.
+    spawner-mobs:
+      title: "Can mobs from spawners be caught?"
+      desc: |
+        Mobs that came out of a monster spawner or a trial spawner.
+        <green>On</green> = they can be caught like any mob. <red>Off</red> = they can't, so a spawner farm stays where it was built.
+    never-despawn:
+      title: "Should mobs let out of a bucket stay forever?"
+      desc: |
+        A player moved the mob on purpose, so it would be a shame if it disappeared when they walk away.
+        <green>On</green> = it never despawns, even a zombie. <red>Off</red> = it behaves like any other mob of its kind.
+    claims:
+      title: "Respect GriefPrevention land claims?"
+      desc: |
+        Inside someone else's claim, players need container trust to catch animals, pets or villagers, and build trust to let a mob out. Monsters can be caught anywhere.
+        <green>On</green> = claims are respected. <red>Off</red> = claims are ignored.
+    recipe-book:
+      title: "Show the bucket recipes in the recipe book?"
+      desc: |
+        <green>On</green> = players see every mob bucket recipe in their recipe book from the start.
+        <red>Off</red> = they have to work the recipes out themselves.

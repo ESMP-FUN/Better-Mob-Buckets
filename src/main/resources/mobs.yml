@@ -81,6 +81,7 @@ normal-mobs:
   drowned: copper_ingot
   skeleton: arrow
   stray: snowball
+  frostbite: ice_ball
   bogged: brown_mushroom
   parched: tipped_arrow
   spider: string

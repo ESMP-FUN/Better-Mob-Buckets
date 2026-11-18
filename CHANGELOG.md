@@ -4,6 +4,15 @@ All notable changes to Mob Buckets are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Versioning follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+### Added
+- **One file for every version.** A single `MobBuckets-<version>.jar` now runs on Minecraft 1.21.1 and every newer version, so there is no more picking between three files.
+- **Setup tour.** `/mobbuckets setup` walks admins through the main settings one question at a time, with buttons (a menu on 1.21.6 and newer, clickable chat before that). Every choice works straight away. Admins get a short hint about it when they join, which `setup.reminder` in config.yml turns off.
+- **Frostbites** from Minecraft 26.4 can be caught, crafted with ice balls. Older versions skip them.
+
+### Fixed
+- **Reloading on 26.3 resent the recipe book once per recipe.** On 26.3 the recipes and brewing recipes now go in at once, so a reload or a setup tour choice no longer reloads every online player's advancements dozens of times.
+
 ## [0.2.4] - 2026-10-31
 ### Fixed
 - **`/mobbuckets reload` no longer freezes the server.** Adding the crafting recipes again made the server reload every online player's advancements once per recipe, about 15 seconds with players on. A reload that leaves the recipes' ingredients alone now keeps them, and a crafted bucket always shows the current chances and text.

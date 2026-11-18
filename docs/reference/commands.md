@@ -9,6 +9,7 @@ Everything is under `/mobbuckets`, or `/mobbucket`.
 | `/mobbuckets recipe <mob>` | Shows what that mob's bucket is crafted from | everyone |
 | `/mobbuckets give <player> <mob> [amount] [strengthened]` | Gives mob buckets, for example from a shop or crate plugin | operators |
 | `/mobbuckets reload` | Reads `config.yml`, `mobs.yml` and `messages.yml` again | operators |
+| `/mobbuckets setup` | A short tour of the main settings, one question at a time, with buttons. `/mobbuckets setup continue` picks up a paused tour | operators |
 
 `give` works from the console too, so shop, crate and vote plugins can hand
 out buckets. Add `strengthened` at the end for buckets that already have the
@@ -22,7 +23,8 @@ better chance.
 | `mobbuckets.recipe` | `/mobbuckets recipe` | everyone |
 | `mobbuckets.give` | `/mobbuckets give` | operators |
 | `mobbuckets.reload` | `/mobbuckets reload` | operators |
-| `mobbuckets.admin` | Both of the above | operators |
+| `mobbuckets.setup` | `/mobbuckets setup`, and a hint about it when joining | operators |
+| `mobbuckets.admin` | The three above | operators |
 | `mobbuckets.bypass-claims` | Catching and letting out mobs inside anyone's claim | nobody |
 
 ## Placeholders
