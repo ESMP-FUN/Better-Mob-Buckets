@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The Paper 26 API is Java 25. JDK 21 is only read by the shrinking step,
+      # because JDK 25 ships without the module files it needs.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # The APM API (for /stats) lives in a private repo, so it is published locally from
+      # there first. Needs the ESMP_CI_TOKEN secret; the commit is the one that made API 0.2.0.
+      - name: Publish the APM API locally
+        run: |
+          git init -q apm && cd apm
+          git fetch -q --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/ESMP-FUN/AdvancedPlayerMetrics.git" c58199692d811e21bb0ff3e491d2c92a91f7eab0
+          git checkout -q FETCH_HEAD
+          ./gradlew :apm-api:publishToMavenLocal "-Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64"
+        env:
+          GH_TOKEN: ${{ secrets.ESMP_CI_TOKEN }}
+          JAVA_HOME: ${{ env.JAVA_HOME_25_X64 }}
+
+      # One jar for every supported server (1.21.1 and newer).
+      - name: Build
+        run: ./gradlew build "-Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64"
+        env:
+          JAVA_HOME: ${{ env.JAVA_HOME_25_X64 }}
+
+      - name: Extract changelog section
+        run: |
+          awk '/^## \[/{n++} n==1' CHANGELOG.md > RELEASE_NOTES.md || echo "See CHANGELOG.md" > RELEASE_NOTES.md
+
+      - name: Create release
+        run: gh release create "$GITHUB_REF_NAME" build/libs/MobBuckets-*.jar --title "$GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md
+        env:
+          GH_TOKEN: ${{ github.token }}

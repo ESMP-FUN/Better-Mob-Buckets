@@ -11,6 +11,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - **Frostbites** from Minecraft 26.4 can be caught, crafted with ice balls. Older versions skip them.
 
 ### Fixed
+- **The setup window cut off the claims button.** Without GriefPrevention the greyed-out button now reads "Needs GriefPrevention" instead of a cut-off sentence. The text is in messages.yml as `setup.needs-plugin-button`, added for you on the next start.
+- **The setup window's explanations were narrow.** They now use a wider line, so each one takes two or three lines instead of five.
 - **Reloading on 26.3 resent the recipe book once per recipe.** On 26.3 the recipes and brewing recipes now go in at once, so a reload or a setup tour choice no longer reloads every online player's advancements dozens of times.
 
 ## [0.2.4] - 2026-10-31

@@ -80,7 +80,8 @@ class SetupTourDialog(
             is SetupStep.Toggle -> {
                 val missingPlugin = step.requiresPlugin?.let { !Bukkit.getPluginManager().isPluginEnabled(it) } ?: false
                 if (missingPlugin) {
-                    list += Action(Component.text("${step.requiresPlugin} is not installed", NamedTextColor.DARK_GRAY)) {
+                    val label = (messages.template("setup.needs-plugin-button") ?: "Needs {plugin}").replace("{plugin}", step.requiresPlugin ?: "")
+                    list += Action(mm.deserialize(label).colorIfAbsent(NamedTextColor.DARK_GRAY)) {
                         messages.send(player, "setup.requires-plugin", "plugin" to (step.requiresPlugin ?: ""))
                         render(player, index)
                     }
@@ -126,7 +127,7 @@ class SetupTourDialog(
     private fun base(title: Component, body: List<Component>): DialogBase =
         DialogBase.builder(title)
             .canCloseWithEscape(true)
-            .body(body.map { DialogBody.plainMessage(it) })
+            .body(body.map { DialogBody.plainMessage(it, 300) })
             .build()
 
     // The click may arrive off the main thread; settings and screens change on it.

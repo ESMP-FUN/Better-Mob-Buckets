@@ -103,6 +103,8 @@ setup:
   missing-option: "<red>That button is missing its choice. Click it in the tour again."
   invalid-step: "<red>That setup step doesn't exist. Start again with <yellow>/mobbuckets setup</yellow>."
   requires-plugin: "<gray>That option needs the <yellow>{plugin}</yellow> plugin, which isn't installed."
+  # The greyed-out button in the setup window when that plugin is missing. Keep it short.
+  needs-plugin-button: "Needs {plugin}"
   paused: "<yellow>Setup paused. <click:run_command:'/mobbuckets setup continue'><hover:show_text:'<gray>Pick up where you left off'><gold>[Carry on]</gold></hover></click>"
   stopped: "<gray>Setup stopped. Start it again any time with <click:run_command:'/mobbuckets setup'><hover:show_text:'<gray>Start the tour again'><yellow>/mobbuckets setup</yellow></hover></click>."
   steps:
