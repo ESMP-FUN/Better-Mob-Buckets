@@ -3,6 +3,10 @@
 Craft a bucket for each kind of mob, scoop the mob up, and let it out somewhere else. <br>
 Like catching a fish in a water bucket, but for cows, villagers, horses, zombies and almost everything else.
 
+![A horse just let out of a bucket, with a cow, a chicken, a villager and a sheep around it](https://raw.githubusercontent.com/ESMP-FUN/Better-Mob-Buckets/main/docs/.gitbook/assets/hero.png)
+
+**New here?** The [step-by-step guide](docs/README.md) walks through installing it, the setup tour and your first catch, with pictures.
+
 ## How it works
 
 1. **Crafting Recipe** has the same base: 1x empty bucket and 3x slime balls, <br>
@@ -16,6 +20,8 @@ If collecting fails, your bucket breaks and is removed from your inventory.
 
 ### Better Odds (+25%)
 Put a crafted (empty) mob bucket in a brewing stand and power it up with redstone dust. <br>A bucket can only be powered up once.
+
+![A brewing stand with a cow bucket, redstone dust on top and blaze powder](https://raw.githubusercontent.com/ESMP-FUN/Better-Mob-Buckets/main/docs/.gitbook/assets/brewing-stand.png)
 
 Some **dangerous** mobs (blazes, breezes, wither skeletons, shulkers, evokers, etc.) <br>require reinforced buckets, which is done by adding slime blocks and chains. 
 
@@ -42,13 +48,15 @@ Chest contents drop on the ground when they get caught, so a bucket never carrie
 
 ## Installing
 
-1. Download `MobBuckets-<version>.jar`. The same file works on 1.21.1 and every newer version.
+1. Download `MobBuckets-<version>.jar`. The same file works on 1.21.1 up to 26.3, and on 26.4 once it is out.
 2. Put it in your `plugins` folder and restart.
 3. Change anything you like, in <br>
 `plugins/MobBuckets/config.yml` (chances, recipes), <br>
 `mobs.yml` (which mobs, which items), and <br>
 `messages.yml` (every text players see), <br>
-then run `/mobbuckets reload`. Or run `/mobbuckets setup` in game for a short tour of the main settings, with buttons.
+then run `/mobbuckets reload`. Or run `/mobbuckets setup` in game for a short tour of the main settings, with buttons:
+
+![Setup tour question 1, how often a fresh bucket catches the mob](https://raw.githubusercontent.com/ESMP-FUN/Better-Mob-Buckets/main/docs/.gitbook/assets/tour-chance.png)
 
 Needs Paper (or a fork of it). Doesn't work on Spigot.
 
@@ -62,8 +70,9 @@ It is made on the first start, and every bucket with a mob in it is signed with 
 | `/mobbuckets recipe <mob>` | Shows what a mob bucket is crafted from | `mobbuckets.recipe` | everyone |
 | `/mobbuckets give <player> <mob> [amount] [strengthened]` | Gives mob buckets, for example from a shop or crate plugin | `mobbuckets.give` | ops |
 | `/mobbuckets reload` | Reloads all three settings files | `mobbuckets.reload` | ops |
+| `/mobbuckets setup` | A short tour of the main settings, with buttons | `mobbuckets.setup` | ops |
 
-Other permissions: `mobbuckets.use` (catch and let out mobs, everyone), `mobbuckets.bypass-claims` (ignore claims, nobody by default), `mobbuckets.admin` (give and reload, ops).
+Other permissions: `mobbuckets.use` (catch and let out mobs, everyone), `mobbuckets.bypass-claims` (ignore claims, nobody by default), `mobbuckets.admin` (give, reload and setup, ops).
 
 ## Works with
 

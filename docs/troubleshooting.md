@@ -47,6 +47,14 @@ The message says why:
   or the bucket was edited or brought from another server. Restore the old
   `bucket-key.dat` from a backup to make the old buckets work again.
 
+## A bucket won't strengthen in the brewing stand
+
+* Only an empty mob bucket that hasn't been strengthened yet goes into a
+  bottle spot. A strengthened bucket already glows and shows "powered up".
+* The item on top has to be the one in `strengthening.item` (redstone dust by
+  default), and the stand needs blaze powder.
+* `strengthening.enabled` may be off.
+
 ## A recipe doesn't show in the recipe book
 
 * `crafting.show-in-recipe-book` may be off.

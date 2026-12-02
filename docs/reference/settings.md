@@ -54,7 +54,7 @@ own item from [the mob list](mob-list.md), in any order. A crafting grid fits
 | `normal-mobs.mob-item-amount` | `3` | How many of the mob's item go into a normal bucket. |
 | `normal-mobs.extra-items` | 3 slime balls | The other items in a normal bucket. |
 | `dangerous-mobs.mob-item-amount` | `3` | How many of the mob's item go into a reinforced bucket. |
-| `dangerous-mobs.extra-items` | 3 slime blocks, 2 chains | The other items in a reinforced bucket. |
+| `dangerous-mobs.extra-items` | 3 slime blocks, 2 iron chains | The other items in a reinforced bucket. |
 
 The extra items are a list of names and amounts:
 
@@ -65,6 +65,18 @@ crafting:
     extra-items:
       slime_ball: 3
 ```
+
+## look
+
+| Setting | Default | What it means |
+| --- | --- | --- |
+| `pictures` | `""` | Where the bucket pictures are in your resource pack, for example `"mypack:mob_bucket/"`. The mob's name is added to the end, so a cow bucket uses `mypack:mob_bucket/cow`. Leave it as `""` for plain buckets. Needs Minecraft 1.21.4 or newer. |
+
+## setup
+
+| Setting | Default | What it means |
+| --- | --- | --- |
+| `reminder` | `true` | `true`: operators get a short hint about `/mobbuckets setup` when they join, at most once a week and three times in all, and never again once they have opened it. `false`: no hints. |
 
 ## debug
 
