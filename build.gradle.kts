@@ -36,8 +36,7 @@ version = "0.2.4"
 // ============================================================================
 val paper121 = "1.21.1-R0.1-SNAPSHOT"
 val paper263 = "26.3.build.249-stable"
-// TODO(26.4): no Paper 26.4 API is published yet. Point this at it once it is.
-val paper264 = (findProperty("paper264Api") as String?) ?: paper263
+val paper264 = (findProperty("paper264Api") as String?) ?: "26.4.build.64-alpha"
 
 val paperApi = mapOf(
     ":common" to paper121,
@@ -114,6 +113,7 @@ dependencies {
     implementation(kotlin("stdlib"))
 
     proguardLibraries("io.papermc.paper:paper-api:$paper263")
+    proguardLibraries("io.papermc.paper:paper-api:$paper264")
     proguardLibraries("io.github.darkstarworks:apm-api:0.2.0")
     proguardLibraries("me.clip:placeholderapi:2.12.3") { isTransitive = false }
 }

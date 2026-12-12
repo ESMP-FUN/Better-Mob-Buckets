@@ -20,8 +20,8 @@ server.
 While the server starts, two lines from Mob Buckets show in the console:
 
 ```
-[MobBuckets] Using the support for Minecraft 26.3.
-[MobBuckets] 69 mobs can be caught.
+[MobBuckets] Using the support for Minecraft 26.4.
+[MobBuckets] 70 mobs can be caught.
 ```
 
 The first line names your Minecraft version, the second says how many kinds

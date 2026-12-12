@@ -24,6 +24,9 @@ interface ServerAdapter {
     /** Gives the item a resource pack picture; does nothing where the server can't. */
     fun setItemModel(meta: ItemMeta, model: NamespacedKey)
 
+    /** Stops the client re-wrapping the item's lore lines (Minecraft 26.4 wraps long ones). */
+    fun keepLoreLines(item: ItemStack) {}
+
     /**
      * Adds crafting recipes and sends the recipe book to online players once, however many
      * there are (each send reloads every player's advancements). Returns the keys that went in.

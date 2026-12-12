@@ -59,5 +59,6 @@ Ender Dragon, the Warden, creaking, vex, silverfish, endermite, giant,
 illusioner.
 
 **Everything else** is a normal mob: about 60, from farm animals and horses to
-villagers, golems and most monsters. `/mobbuckets recipe <mob>` shows any of
+villagers, golems and most monsters, including the frostbite from
+Minecraft 26.4 (made with ice balls). `/mobbuckets recipe <mob>` shows any of
 them, or open `mobs.yml` for the full list.

@@ -70,6 +70,7 @@ class BucketItems(private val plugin: MobBucketsPlugin) {
             meta.persistentDataContainer.set(mobKey, PersistentDataType.STRING, entry.id)
             if (strengthened) meta.persistentDataContainer.set(strengthenedKey, PersistentDataType.BYTE, 1)
         }
+        plugin.adapter.keepLoreLines(item)
         return item
     }
 
@@ -106,6 +107,7 @@ class BucketItems(private val plugin: MobBucketsPlugin) {
             meta.persistentDataContainer.set(entityKey, PersistentDataType.BYTE_ARRAY, data)
             meta.persistentDataContainer.set(sealKey, PersistentDataType.BYTE_ARRAY, seal.sign(mobId, data))
         }
+        plugin.adapter.keepLoreLines(item)
         return item
     }
 

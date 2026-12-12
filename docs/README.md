@@ -24,7 +24,7 @@ breaks the bucket, pets belong to their owners and claims are respected.
 | | |
 | --- | --- |
 | Server software | **Paper** or **Purpur** |
-| Minecraft version | **1.21.1 up to 26.3**, and **26.4** once it is out |
+| Minecraft version | **1.21.1 up to 26.4** |
 | Java | **21** for 1.21, **25** for 26.x |
 
 There is one file for all of these versions. It finds out which version it is

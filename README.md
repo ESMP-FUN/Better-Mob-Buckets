@@ -48,7 +48,7 @@ Chest contents drop on the ground when they get caught, so a bucket never carrie
 
 ## Installing
 
-1. Download `MobBuckets-<version>.jar`. The same file works on 1.21.1 up to 26.3, and on 26.4 once it is out.
+1. Download `MobBuckets-<version>.jar`. The same file works on 1.21.1 up to 26.4.
 2. Put it in your `plugins` folder and restart.
 3. Change anything you like, in <br>
 `plugins/MobBuckets/config.yml` (chances, recipes), <br>

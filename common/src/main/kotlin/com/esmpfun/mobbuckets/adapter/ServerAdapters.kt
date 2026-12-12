@@ -1,7 +1,5 @@
 package com.esmpfun.mobbuckets.adapter
 
-import org.bukkit.NamespacedKey
-import org.bukkit.Registry
 import java.util.logging.Logger
 
 /**
@@ -13,8 +11,7 @@ object ServerAdapters {
     private class Candidate(val className: String, val fits: () -> Boolean)
 
     private val candidates = listOf(
-        // TODO(26.4): once Paper 26.4 is out, check for a class from its API instead.
-        Candidate("com.esmpfun.mobbuckets.adapter.v26_4.Adapter26_4") { hasEntity("frostbite") },
+        Candidate("com.esmpfun.mobbuckets.adapter.v26_4.Adapter26_4") { hasClass("org.bukkit.entity.Frostbite") },
         Candidate("com.esmpfun.mobbuckets.adapter.v26_3.Adapter26_3") { hasClass("org.bukkit.inventory.BrewingRecipe") },
         Candidate("com.esmpfun.mobbuckets.adapter.v1_21.Adapter1_21") { true },
     )
@@ -37,6 +34,4 @@ object ServerAdapters {
 
     private fun hasClass(name: String): Boolean =
         runCatching { Class.forName(name, false, ServerAdapters::class.java.classLoader) }.isSuccess
-
-    private fun hasEntity(name: String): Boolean = Registry.ENTITY_TYPE.get(NamespacedKey.minecraft(name)) != null
 }

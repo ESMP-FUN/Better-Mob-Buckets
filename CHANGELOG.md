@@ -8,7 +8,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ### Added
 - **One file for every version.** A single `MobBuckets-<version>.jar` now runs on Minecraft 1.21.1 and every newer version, so there is no more picking between three files.
 - **Setup tour.** `/mobbuckets setup` walks admins through the main settings one question at a time, with buttons (a menu on 1.21.6 and newer, clickable chat before that). Every choice works straight away. Admins get a short hint about it when they join, which `setup.reminder` in config.yml turns off.
-- **Frostbites** from Minecraft 26.4 can be caught, crafted with ice balls. Older versions skip them.
+- **Supports Minecraft 26.4.** Frostbites can be caught, with a bucket crafted from ice balls; older versions skip them. On 26.4 the game wraps long tooltip lines by itself, so bucket text now keeps the line breaks it was written with.
 
 ### Fixed
 - **The setup window cut off the claims button.** Without GriefPrevention the greyed-out button now reads "Needs GriefPrevention" instead of a cut-off sentence. The text is in messages.yml as `setup.needs-plugin-button`, added for you on the next start.

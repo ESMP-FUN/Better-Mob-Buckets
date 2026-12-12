@@ -36,8 +36,6 @@ class GuardListener(private val plugin: MobBucketsPlugin) : Listener {
         if (plugin.items.read(usedHand) != null) event.isCancelled = true
     }
 
-    // TODO(26.4): re-test on Paper 26.4 that a dispenser holding a mob bucket still fires this
-    // event and neither scoops up water nor releases the mob.
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     fun onDispense(event: BlockDispenseEvent) {
         if (plugin.items.read(event.item) != null) event.isCancelled = true
