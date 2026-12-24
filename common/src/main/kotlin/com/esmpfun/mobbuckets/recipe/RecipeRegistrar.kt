@@ -100,6 +100,13 @@ class RecipeRegistrar(private val plugin: MobBucketsPlugin) : org.bukkit.event.L
         if (event.inventory.result != null) event.inventory.result = plugin.items.empty(entry, strengthened = false)
     }
 
+    /** The game's own /reload throws away every recipe a plugin added. */
+    @org.bukkit.event.EventHandler
+    fun onDataReload(event: io.papermc.paper.event.server.ServerResourcesReloadedEvent) {
+        registered = null
+        registerAll()
+    }
+
     fun unregisterAll() {
         if (craftKeys.isEmpty() && brewKeys.isEmpty()) return
         plugin.adapter.removeRecipes(craftKeys)
