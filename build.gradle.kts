@@ -36,7 +36,7 @@ version = "0.2.4"
 // ============================================================================
 val paper121 = "1.21.1-R0.1-SNAPSHOT"
 val paper263 = "26.3.build.249-stable"
-val paper264 = (findProperty("paper264Api") as String?) ?: "26.4.build.64-alpha"
+val paper264 = (findProperty("paper264Api") as String?) ?: "26.4.1.build.84-alpha"
 
 val paperApi = mapOf(
     ":common" to paper121,
