@@ -5,10 +5,13 @@ import com.esmpfun.mobbuckets.api.MobReleaseEvent
 import com.esmpfun.mobbuckets.api.MobReleasedEvent
 import com.esmpfun.mobbuckets.config.ItemNames
 import org.bukkit.Bukkit
+import org.bukkit.Difficulty
 import org.bukkit.Material
 import org.bukkit.Sound
 import org.bukkit.block.BlockFace
+import org.bukkit.entity.Enemy
 import org.bukkit.entity.Mob
+import org.bukkit.entity.Shulker
 import org.bukkit.event.Event
 import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
@@ -69,6 +72,12 @@ class ReleaseListener(private val plugin: MobBucketsPlugin) : Listener {
             return
         }
         if (entity !is Mob || entity.type.key.key != data.mobId || plugin.catalog.isBlocked(entity.type)) {
+            messages.send(player, "release.blocked", "mob" to mob)
+            return
+        }
+
+        // The game removes most monsters at once on Peaceful (which ones differs per version), so the mob would be lost.
+        if (target.world.difficulty == Difficulty.PEACEFUL && entity is Enemy && entity !is Shulker) {
             messages.send(player, "release.blocked", "mob" to mob)
             return
         }

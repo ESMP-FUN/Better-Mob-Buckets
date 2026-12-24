@@ -15,6 +15,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - **The setup window's explanations were narrow.** They now use a wider line, so each one takes two or three lines instead of five.
 - **Reloading on 26.3 resent the recipe book once per recipe.** On 26.3 the recipes and brewing recipes now go in at once, so a reload or a setup tour choice no longer reloads every online player's advancements dozens of times.
 - **Mob Buckets recipes survive the game's own `/minecraft:reload`.** It threw the bucket recipes away until the next restart, and `/mobbuckets reload` did not bring them back.
+- **A monster is no longer lost when you let it out on Peaceful.** The game removes monsters at once on that difficulty, so the bucket now stays full and says the mob can't be let out there.
 
 ## [0.2.4] - 2026-10-31
 ### Fixed
